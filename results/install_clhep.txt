@@ -1,0 +1,50 @@
+== Machine
+CPU(s):                                  8
+Model name:                              11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz
+Thread(s) per core:                      2
+== Arborescence de l'archive (avant installation)
+drwxr-xr-x romain/romain     0 2005-10-03 15:56 Random/
+-rwxrwxr-x romain/romain 38252 2005-10-03 14:53 Random/config.status
+drwxr-xr-x romain/romain     0 2005-10-03 15:56 Random/Random/
+-rwxr-xr-x romain/romain  4112 2005-09-26 16:45 Random/Random/RandGamma.h
+-rwxr-xr-x romain/romain  2125 2005-09-26 16:45 Random/Random/RandGaussT.icc
+-rw-rw-r-- romain/romain  1043 2005-09-26 16:45 Random/Random/Sobol.h~
+-rwxr-xr-x romain/romain  4063 2005-09-26 16:45 Random/Random/JamesRandom.h
+-rwxr-xr-x romain/romain  6355 2005-09-26 16:45 Random/Random/RandomEngine.h
+-rw-r--r-- romain/romain  4312 2005-10-03 15:16 Random/Random/SobolQRNG.h
+-rwxr-xr-x romain/romain  1854 2005-09-26 16:45 Random/Random/RandomFunc.h
+-rw-rw-r-- romain/romain  1024 2005-09-26 16:45 Random/Random/EngineInstantiator.h
+-rwxr-xr-x romain/romain  2284 2005-09-26 16:45 Random/Random/RandGaussQ.icc
+-rw-rw-r-- romain/romain   239 2005-10-03 14:53 Random/Random/Constants.h
+-rwxr-xr-x romain/romain  4617 2005-09-26 16:45 Random/Random/RanshiEngine.h
+-rwxr-xr-x romain/romain  3716 2005-09-26 16:45 Random/Random/RandLandau.h
+-rwxr-xr-x romain/romain  1843 2005-09-30 15:25 Random/Random/Makefile.am
+-rwxr-xr-x romain/romain  4521 2005-09-26 16:45 Random/Random/DRand48Engine.h
+-rw-rw-r-- romain/romain   635 2005-09-26 16:45 Random/Random/RandomException.h~
+-rwxr-xr-x romain/romain  3936 2005-09-26 16:45 Random/Random/RandBit.h
+-rwxr-xr-x romain/romain  1578 2005-09-26 16:45 Random/Random/RandExponential.icc
+== time make 
+
+real	1m13.500s
+user	1m5.554s
+sys	0m7.539s
+== time make -j8
+
+real	0m15.888s
+user	1m38.288s
+sys	0m9.872s
+== Bibliotheques installees
+total 19776
+-rw-r--r-- 1 hraf hraf 14638606 Dec 14 19:36 libCLHEP-Random-2.1.0.0.a
+-rwxr-xr-x 1 hraf hraf  5609520 Dec 14 19:36 libCLHEP-Random-2.1.0.0.so
+== Contenu de la bibliotheque statique (ar -t), 10 premiers objets
+DoubConv.o
+DRand48Engine.o
+DualRand.o
+EngineFactory.o
+engineIDulong.o
+erfQ.o
+flatToGaussian.o
+gammln.o
+Hurd160Engine.o
+Hurd288Engine.o
