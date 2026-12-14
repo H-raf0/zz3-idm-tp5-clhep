@@ -14,6 +14,7 @@ Ce dépôt contient l'installation de la bibliothèque CLHEP-Random, le *sequenc
 | `src/sim3DSphere.cpp` | C.1 et C.2 : volume et surface de la sphère unité par Monte Carlo |
 | `src/sim3DNeutron.cpp` | C.3 : transport de neutrons en 3D dans 30 cm d'eau |
 | `scripts/install_clhep.sh` | A.1 et A.2 : installation de CLHEP, `make` puis `make -j` chronométrés |
+| `scripts/listing_clhep.sh` | A.1 : arborescence de CLHEP avec dates, avant et après installation |
 | `scripts/test_compile.sh` | A.3 : les 4 lignes de compilation, `ar -t`, `ldd`, `LD_LIBRARY_PATH`, `testRandom.cc` |
 | `scripts/map.sh` | MAP : lance les 10 réplications sur N cœurs |
 | `scripts/reduce.sh` | REDUCE : moyenne et intervalle de confiance à 95 % (Student) |

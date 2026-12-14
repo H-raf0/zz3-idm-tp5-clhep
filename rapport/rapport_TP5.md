@@ -70,14 +70,61 @@ make install
 
 Le script `scripts/install_clhep.sh` fait tout cela et note les temps.
 
-**Contenu de l'archive.** Un dossier `Random/` avec :
+### Arborescence avant et après installation (Q1)
 
-- `src/` : les sources `.cc` ;
-- `Random/` : les en-têtes `.h` (même nom que le dossier parent, d'où la confusion) ;
-- `test/` : les programmes de test ;
-- le script `configure`.
+Listings produits par `scripts/listing_clhep.sh` (sortie complète : `results/listing_clhep.txt`). Ce script décompresse l'archive dans un dossier neuf, liste, compile, installe, puis liste à nouveau.
 
-Après `make install`, trois dossiers apparaissent : `include/`, `lib/`, `bin/`.
+**Avant : juste après `tar zxvf`.** L'archive crée un seul dossier, `Random/`. Tous les fichiers gardent leur date d'origine : **septembre-octobre 2005**.
+
+```text
+$ ls -l Random                    (extrait)
+  26/09/2005 16:45   ChangeLog, INSTALL, Makefile.am, configure.in ...
+  03/10/2005 14:52   configure          <- script a lancer
+  03/10/2005 15:56   Random/            <- 47 en-tetes .h
+  03/10/2005 15:56   src/               <- 45 sources .cc
+  03/10/2005 15:46   test/              <- programmes de test
+  03/10/2005 15:44   include/           <- deja installe en 2005 !
+  03/10/2005 15:53   lib/               <- deja installe en 2005 !
+  03/10/2005 15:53   bin/               <- deja installe en 2005 !
+```
+
+| Dossier | Contenu | Date |
+|---|---|---|
+| `Random/src/` | 45 sources `.cc` | 2005 |
+| `Random/Random/` | 47 en-têtes `.h` | 2005 |
+| `Random/test/` | `testRandom.cc` et autres tests | 2005 |
+| `Random/lib/` | `libCLHEP-Random-2.1.0.0.a` (5,0 Mo) et `.so` (2,6 Mo) | **2005** |
+| `Random/include/CLHEP/Random/` | 67 en-têtes déjà installés | **2005** |
+
+**La « petite confusion » annoncée par le sujet.** Il y en a deux :
+
+1. **Deux dossiers d'en-têtes.** `Random/Random/` (les sources des `.h`) et `Random/include/CLHEP/Random/` (les `.h` installés). Les programmes utilisent le second, via `-I./include`, car ils écrivent `#include "CLHEP/Random/MTwistEngine.h"`.
+2. **L'archive contient déjà une ancienne installation.** `lib/`, `include/` et `bin/` existent avant toute compilation : ce sont les restes de la compilation faite par l'auteur de l'archive en 2005. Il ne faut **pas** utiliser ces anciennes bibliothèques. On reconnaît les bonnes à leur **date** : celle de notre compilation.
+
+**Après : `./configure`, `make`, `make install`.**
+
+```text
+$ ls -l lib
+  14/12/2026 21:15  14638814  libCLHEP-Random-2.1.0.0.a   <- statique
+  14/12/2026 21:15   5609520  libCLHEP-Random-2.1.0.0.so  <- dynamique
+$ ls -l include/CLHEP
+  14/12/2026 21:15              Random/   (66 fichiers)
+$ ls -l bin
+  14/12/2026 21:15              Random-config
+```
+
+| Ce qui change | Avant (2005) | Après (notre compilation) |
+|---|---|---|
+| Date de `lib/`, `include/`, `bin/` | 03/10/2005 | **14/12/2026** |
+| Taille de la `.a` | 5,0 Mo | 14,6 Mo |
+| Taille de la `.so` | 2,6 Mo | 5,6 Mo |
+| Fichiers objets `.o` dans `src/` | 0 | 43 |
+
+La taille change car la bibliothèque est recompilée par un compilateur récent (g++ 15 contre gcc 3/4 en 2005).
+
+**Remarque sur `--prefix`.** Avec `--prefix=$PWD` lancé dans `Random/` (comme dans le sujet), `make install` **écrase** les dossiers de 2005 : seule la date permet de vérifier que c'est bien la nouvelle version. Dans mes scripts, le préfixe est le dossier parent : l'installation est dans un dossier séparé, sans mélange.
+
+### Temps de compilation (Q2)
 
 **Résultat.**
 
