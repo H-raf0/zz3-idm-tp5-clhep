@@ -1,6 +1,6 @@
 # TP5 IDM : nombres aléatoires parallèles et reproductibilité (CLHEP)
 
-ZZ3 F2, ISIMA, Ingénierie des Modèles et Simulation.
+**Auteur : Achraf EL ALLALI** — ZZ3 F2, ISIMA, Ingénierie des Modèles et Simulation.
 
 Ce dépôt contient l'installation de la bibliothèque CLHEP-Random, le *sequence splitting* du Mersenne Twister, une simulation Monte Carlo de la sphère (séquentielle et parallèle) et une simulation 3D de neutrons dans l'eau. Le rapport complet est dans [`rapport/rapport_TP5.pdf`](rapport/rapport_TP5.pdf).
 

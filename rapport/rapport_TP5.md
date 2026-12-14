@@ -1,7 +1,7 @@
 ---
 title: "TP5 — Nombres aléatoires parallèles et reproductibilité"
 subtitle: "Bibliothèque CLHEP, sequence splitting, Monte Carlo parallèle"
-author: "ZZ3 F2 — ISIMA"
+author: "Achraf EL ALLALI — ZZ3 F2, ISIMA"
 date: "Décembre 2026"
 lang: fr
 titlepage: true
@@ -18,7 +18,7 @@ listings-no-page-break: true
 code-block-font-size: \small
 header-left: "TP5 IDM"
 header-right: "Reproductibilité"
-footer-left: "ZZ3 F2 — ISIMA"
+footer-left: "Achraf EL ALLALI — ZZ3 F2"
 colorlinks: true
 geometry: "margin=2.3cm"
 header-includes:
