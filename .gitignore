@@ -1,0 +1,12 @@
+# executables et fichiers de compilation
+bin/
+*.o
+MT-Status0
+# archive tierce CLHEP (a recuperer sur Moodle) et enonce du cours
+*.tgz
+CHP Lab*.pdf
+# fichiers LaTeX intermediaires
+rapport/*.aux
+rapport/*.log
+rapport/*.out
+rapport/*.toc
