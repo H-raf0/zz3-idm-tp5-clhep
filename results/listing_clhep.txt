@@ -1,0 +1,77 @@
+===================== AVANT INSTALLATION =====================
+$ ls -l .
+  03/10/2005 15:56  620	Random
+
+$ ls -l Random
+  26/09/2005 16:45  43556	ChangeLog
+  30/09/2005 16:22  50613	Doxyfile
+  26/09/2005 16:45  3872	INSTALL
+  03/10/2005 14:53  22226	Makefile
+  26/09/2005 16:45  2362	Makefile.am
+  03/10/2005 14:52  22079	Makefile.in
+  03/10/2005 15:56  1680	Random
+  03/10/2005 14:53  1494	Random-config
+  26/09/2005 16:45  1433	Random-config.in
+  03/10/2005 14:53  84	Random-deps
+  26/09/2005 16:45  101	Random-deps.in
+  03/10/2005 14:52  39486	aclocal.m4
+  03/10/2005 14:52  140	autom4te.cache
+  03/10/2005 14:52  180	autotools
+  03/10/2005 15:53  60	bin
+  26/09/2005 16:45  461	bootstrap
+  03/10/2005 15:51  13554	config.log
+  03/10/2005 14:53  38252	config.status
+  03/10/2005 14:52  149900	configure
+  26/09/2005 16:45  9386	configure.in
+  03/10/2005 14:53  200	doc
+  26/09/2005 16:45  53578	gaussQTables.cdat
+  26/09/2005 16:45  142343	gaussTables.cdat
+  03/10/2005 15:44  60	include
+  03/10/2005 15:53  80	lib
+  26/09/2005 16:45  24182	poissonTables.cdat
+  03/10/2005 15:56  1380	src
+  03/10/2005 15:46  780	test
+
+$ ls Random/Random | head (en-tetes .h)
+Constants.h
+Constants.h~
+DRand48Engine.h
+DoubConv.hh
+DualRand.h
+  ... (47 fichiers .h)
+
+$ ls Random/src | head (sources .cc)
+DRand48Engine.cc
+DoubConv.cc
+DualRand.cc
+EngineFactory.cc
+EngineInstantiator.cc
+  ... (45 fichiers .cc)
+
+===================== APRES INSTALLATION =====================
+$ ls -l .
+  14/12/2026 21:14  640	Random
+  14/12/2026 21:15  60	bin
+  14/12/2026 21:15  60	include
+  14/12/2026 21:15  80	lib
+
+$ ls -l lib
+  14/12/2026 21:15  14638814	libCLHEP-Random-2.1.0.0.a
+  14/12/2026 21:15  5609520	libCLHEP-Random-2.1.0.0.so
+
+$ ls -l include/CLHEP
+  14/12/2026 21:15  1360	Random
+
+$ ls include/CLHEP/Random | head
+Constants.h
+DRand48Engine.h
+DoubConv.hh
+DualRand.h
+EngineFactory.h
+  ... (66 fichiers)
+
+$ ls -l bin
+  14/12/2026 21:15  1474	Random-config
+
+$ ls Random/src/*.o | wc -l  (objets compiles dans les sources)
+43

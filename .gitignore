@@ -1,0 +1,11 @@
+# executables et fichiers de compilation
+bin/
+*.o
+MT-Status0
+# enonce du cours
+CHP Lab*.pdf
+# fichiers LaTeX intermediaires
+rapport/*.aux
+rapport/*.log
+rapport/*.out
+rapport/*.toc
